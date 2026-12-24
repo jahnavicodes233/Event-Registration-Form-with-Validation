@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible college event registration form with JavaScript validation.">
+  <title>College Event Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">COLLEGE COMMUNITY</p>
+      <h1>Event Registration</h1>
+      <p>Register for our student learning and workshop day.</p>
+    </header>
+
+    <form id="registrationForm" novalidate>
+      <div class="field">
+        <label for="name">Full name <span aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required
+               aria-describedby="nameError">
+        <p class="error" id="nameError"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required
+               aria-describedby="emailError">
+        <p class="error" id="emailError"></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone number <span aria-hidden="true">*</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric"
+               autocomplete="tel" maxlength="10" required aria-describedby="phoneError">
+        <p class="error" id="phoneError"></p>
+      </div>
+
+      <div class="field">
+        <label for="year">Year of study <span aria-hidden="true">*</span></label>
+        <select id="year" name="year" required aria-describedby="yearError">
+          <option value="">Select your year</option>
+          <option value="First year">First year</option>
+          <option value="Second year">Second year</option>
+          <option value="Third year">Third year</option>
+          <option value="Fourth year">Fourth year</option>
+        </select>
+        <p class="error" id="yearError"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Choose a workshop <span aria-hidden="true">*</span></legend>
+        <label class="choice"><input type="radio" name="workshop" value="Web Development"> Web Development</label>
+        <label class="choice"><input type="radio" name="workshop" value="Artificial Intelligence"> Artificial Intelligence</label>
+        <label class="choice"><input type="radio" name="workshop" value="Communication Skills"> Communication Skills</label>
+        <p class="error" id="workshopError"></p>
+      </fieldset>
+
+      <div class="field terms">
+        <label class="choice" for="terms">
+          <input id="terms" name="terms" type="checkbox" required aria-describedby="termsError">
+          I agree to the event terms and conditions. <span aria-hidden="true">*</span>
+        </label>
+        <p class="error" id="termsError"></p>
+      </div>
+
+      <p class="required-note">* Required fields</p>
+      <button type="submit">Submit registration</button>
+      <div id="formStatus" class="status" role="status" aria-live="polite" tabindex="-1"></div>
+    </form>
+
+    <section id="confirmation" class="confirmation" hidden aria-labelledby="confirmationTitle">
+      <h2 id="confirmationTitle">✓ Registration complete!</h2>
+      <p>Your details have been checked. Here is your registration summary:</p>
+      <dl id="summary"></dl>
+      <button id="registerAgain" type="button" class="secondary">Register another participant</button>
+    </section>
+  </main>
+</body>
+</html>
